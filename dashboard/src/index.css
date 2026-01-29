@@ -1,0 +1,1031 @@
+/* index.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,100..1000;1,100..1000&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Custom font setup FIRST */
+@theme {
+    --font-dm: "DM Sans", sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-dm);
+    }
+}
+
+/* Apna CUSTOM THEME - Yeh pehle define karein */
+@theme {
+    /*  color */
+    /* Primary Colors */
+    --color-primary-p000: #D4FBF9;
+    --color-primary-p100: #AEEFEB;
+    --color-primary-p200: #6BD9D3;
+    --color-primary-p300: #2CBFBA;
+    --color-primary-p400: #009F90;
+    --color-primary-p500: #007A77;
+    --color-primary-p600: #006260;
+    --color-primary-p700: #004B49;
+    --color-primary-p800: #003233;
+
+    /* Neutral Colors */
+    --color-neutral-n100: #FFFFFF;
+    --color-neutral-n200: #F6F8F8;
+    --color-neutral-n300: #E4EAEA;
+    --color-neutral-n400: #A9B3B1;
+    --color-neutral-n500: #6A7675;
+    --color-neutral-n600: #3C4D4D;
+    --color-neutral-n700: #1E2A2A;
+    --color-neutral-n800: #001413;
+
+    /* Secondary Success Colors */
+    --color-secondary-success-s100: #D7FDD7;
+    --color-secondary-success-s200: #A8F5A8;
+    --color-secondary-success-s300: #6FE86F;
+    --color-secondary-success-s400: #27C727;
+    --color-secondary-success-s500: #009A3F;
+
+    /* Secondary Warning Colors */
+    --color-secondary-warning-w100: #FFECD1;
+    --color-secondary-warning-w200: #FFD8A6;
+    --color-secondary-warning-w300: #FFB35E;
+    --color-secondary-warning-w400: #FF9731;
+    --color-secondary-warning-w500: #B35F0B;
+
+    /* Secondary Error Colors */
+    --color-secondary-error-e100: #FFEBEB;
+    --color-secondary-error-e200: #FFC8C7;
+    --color-secondary-error-e300: #F28581;
+    --color-secondary-error-e400: #E94E4E;
+    --color-secondary-error-e500: #B12D2D;
+
+    /* Secondary Info Colors */
+    --color-secondary-info-i100: #E5F4FF;
+    --color-secondary-info-i200: #B8E2FF;
+    --color-secondary-info-i300: #79CAFF;
+    --color-secondary-info-i400: #3DA8FF;
+    --color-secondary-info-i500: #0068CC;
+
+    /* Secondary Forecast_AI Colors */
+    --color-secondary-forecast-ai-f100: #F3EEFF;
+    --color-secondary-forecast-ai-f200: #E0D6F8;
+    --color-secondary-forecast-ai-f300: #C3A8F0;
+    --color-secondary-forecast-ai-f400: #A379E8;
+    --color-secondary-forecast-ai-f500: #7640C6;
+
+    /* Graph Aqua-Mint */
+    --color-graph-aqua-mint-aqua100: #E6FBFA;
+    --color-graph-aqua-mint-aqua200: #A9EFEC;
+    --color-graph-aqua-mint-aqua300: #4FE2DC;
+    --color-graph-aqua-mint-aqua400: #12B8B3;
+    --color-graph-aqua-mint-aqua500: #018C88;
+
+    /* Graph Green-Seafoam */
+    --color-graph-green-seafoam-green100: #CFF7E6;
+    --color-graph-green-seafoam-green200: #B6F2D8;
+    --color-graph-green-seafoam-green300: #62E1A7;
+    --color-graph-green-seafoam-green400: #22B579;
+    --color-graph-green-seafoam-green500: #00784F;
+
+    /* Graph Peach-Glow */
+    --color-graph-peach-glow-peach100: #FFF4E5;
+    --color-graph-peach-glow-peach200: #FFD9A8;
+    --color-graph-peach-glow-peach300: #FFB35E;
+    --color-graph-peach-glow-peach400: #FF9731;
+    --color-graph-peach-glow-peach500: #C96B0C;
+
+    /* Graph Red-Coral */
+    --color-graph-red-coral-red100: #FFF0EF;
+    --color-graph-red-coral-red200: #FBCBC9;
+    --color-graph-red-coral-red300: #F28581;
+    --color-graph-red-coral-red400: #E94E4E;
+    --color-graph-red-coral-red500: #B12D2D;
+
+    /* Graph Blue-Sky */
+    --color-graph-blue-sky-blue100: #EBFBFF;
+    --color-graph-blue-sky-blue200: #C4F0FF;
+    --color-graph-blue-sky-blue300: #82DCFF;
+    --color-graph-blue-sky-blue400: #38BDF8;
+    --color-graph-blue-sky-blue500: #0B88B2;
+
+    /* Graph Violet-Spark */
+    --color-graph-violet-spark-violet100: #F6F2FF;
+    --color-graph-violet-spark-violet200: #E0D6F8;
+    --color-graph-violet-spark-violet300: #C3A8F0;
+    --color-graph-violet-spark-violet400: #A379E8;
+    --color-graph-violet-spark-violet500: #7640C6;
+
+    /* Graph Yellow-Cream */
+    --color-graph-yellow-cream-yellow100: #FFFBE9;
+    --color-graph-yellow-cream-yellow200: #FFF5BA;
+    --color-graph-yellow-cream-yellow300: #FFE27A;
+    --color-graph-yellow-cream-yellow400: #FFD347;
+    --color-graph-yellow-cream-yellow500: #D9A600;
+
+    /* Graph Grey-Cloud */
+    --color-graph-grey-cloud-grey100: #E2E3E3;
+    --color-graph-grey-cloud-grey200: #B2B7B7;
+    --color-graph-grey-cloud-grey300: #505353;
+    --color-graph-grey-cloud-grey400: #282929;
+    --color-graph-grey-cloud-grey500: #001413;
+
+    /* hover */
+    --color-surface-hover: #B8EEEB;
+
+    /* active */
+    --color-surface-highlight: #E6F9F8;
+
+    /* focus ring */
+    --color-focus-ring: #3A7BFF;
+
+    /* radius - Apna custom radius */
+    --radius-none: 0px;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 1000px;
+
+    /* height and width */
+    --size-2: 2px;
+    --size-4: 4px;
+    --size-6: 6px;
+    --size-8: 8px;
+    --size-10: 10px;
+    --size-12: 12px;
+    --size-14: 14px;
+    --size-16: 16px;
+    --size-18: 18px;
+    --size-20: 20px;
+    --size-22: 22px;
+    --size-24: 24px;
+    --size-28: 28px;
+    --size-30: 30px;
+    --size-32: 32px;
+    --size-36: 36px;
+    --size-40: 40px;
+    --size-44: 44px;
+    --size-48: 48px;
+    --size-56: 56px;
+    --size-64: 64px;
+    --size-72: 72px;
+    --size-80: 80px;
+    --size-96: 96px;
+    --size-112: 112px;
+    --size-128: 128px;
+    --size-140: 140px;
+    --size-160: 160px;
+    --size-180: 180px;
+    --size-200: 200px;
+    --size-240: 240px;
+    --size-260: 260px;
+    --size-280: 280px;
+    --size-300: 300px;
+    --size-320: 320px;
+    --size-360: 360px;
+    --size-380: 380px;
+    --size-420: 420px;
+    --size-480: 480px;
+    --size-640: 640px;
+    --size-720: 720px;
+    --size-1024: 1024px;
+
+    /* Stroke / Border Width */
+    --stroke-none: 0px;
+    --stroke-hairline: 0.5px;
+    --stroke-sm: 1px;
+    --stroke-md: 2px;
+    --stroke-lg: 3px;
+
+    /* Spacing */
+    --space-0: 0px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 40px;
+    --space-9: 48px;
+    --space-10: 64px;
+
+    /* font Weight */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* font-size */
+    --text-xs: 0.6875rem; /* 11px */
+    --text-sm: 0.75rem;   /* 12px */
+    --text-base: 0.875rem; /* 14px */
+    --text-lg: 1rem;      /* 16px */
+    --text-xl: 1.125rem;  /* 18px */
+    --text-20: 1.25rem;   /* 20px */
+    --text-2xl: 1.375rem; /* 22px */
+    --text-3xl: 1.75rem;  /* 28px */
+    --text-4xl: 2.5rem;   /* 40px */
+
+    /* box shadow */
+    /* shadow - small */
+    --X-sm-Layer-1: 0;
+    --Y-sm-Layer-1: 2px;
+    --Blur-sm-Layer-1: 4px;
+    --Spread-sm-Layer-1: 0;
+    --Color-sm-Layer-1: rgba(0, 0, 0, 0.10);
+
+    --X-sm-Layer-2: 0;
+    --Y-sm-Layer-2: 1px;
+    --Blur-sm-Layer-2: 2px;
+    --Spread-sm-Layer-2: 0;
+    --Color-sm-Layer-2: rgba(0, 0, 0, 0.08);
+
+    /* shadow - xs */
+    --X-xs-Layer-1: 0;
+    --Y-xs-Layer-1: 1px;
+    --Blur-xs-Layer-1: 2px;
+    --Spread-xs-Layer-1: 0;
+    --Color-xs-Layer-1: rgba(0, 0, 0, 0.08);
+
+    --X-xs-Layer-2: 0;
+    --Y-xs-Layer-2: 0;
+    --Blur-xs-Layer-2: 1px;
+    --Spread-xs-Layer-2: 0;
+    --Color-xs-Layer-2: rgba(0, 0, 0, 0.05);
+}
+
+/* SHADCN UI THEME - Yeh baad mein */
+@theme inline {
+  /* Shadcn UI radius system - Yeh aapke custom radius override nahi karega */
+  /* Aapke custom radius variables alag hain, shadcn ke alag */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  
+  /* Shadcn UI color system */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Color variables - Light Theme */
+:root {
+  /* Shadcn UI defaults - Yeh aap customize kar sakte hain */
+  --radius: 0.625rem; /* Shadcn UI ka base radius */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Dark Theme */
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Base styles - DON'T DELETE THIS */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Ab aapke saare custom utilities - Yeh sab sahi se kaam karenge */
+@layer utilities {
+  /* -------------------- WIDTH -------------------- */
+  .w-2 { width: var(--size-2); } /* 2px */
+  .w-4 { width: var(--size-4); } /* 4px */
+  .w-6 { width: var(--size-6); } /* 6px */
+  .w-8 { width: var(--size-8); } /* 8px */
+  .w-10 { width: var(--size-10); } /* 10px */
+  .w-12 { width: var(--size-12); } /* 12px */
+  .w-14 { width: var(--size-14); } /* 14px */
+  .w-16 { width: var(--size-16); } /* 16px */
+  .w-18 { width: var(--size-18); } /* 18px */
+  .w-20 { width: var(--size-20); } /* 20px */
+  .w-22 { width: var(--size-22); } /* 22px */
+  .w-24 { width: var(--size-24); } /* 24px */
+  .w-28 { width: var(--size-28); } /* 28px */
+  .w-30 { width: var(--size-30); } /* 30px */
+  .w-32 { width: var(--size-32); } /* 32px */
+  .w-36 { width: var(--size-36); } /* 36px */
+  .w-40 { width: var(--size-40); } /* 40px */
+  .w-44 { width: var(--size-44); } /* 44px */
+  .w-48 { width: var(--size-48); } /* 48px */
+  .w-56 { width: var(--size-56); } /* 56px */
+  .w-64 { width: var(--size-64); } /* 64px */
+  .w-72 { width: var(--size-72); } /* 72px */
+  .w-80 { width: var(--size-80); } /* 80px */
+  .w-96 { width: var(--size-96); } /* 96px */
+  .w-112 { width: var(--size-112); } /* 112px */
+  .w-128 { width: var(--size-128); } /* 128px */
+  .w-140 { width: var(--size-140); } /* 140px */
+  .w-160 { width: var(--size-160); } /* 160px */
+  .w-180 { width: var(--size-180); } /* 180px */
+  .w-200 { width: var(--size-200); } /* 200px */
+  .w-240 { width: var(--size-240); } /* 240px */
+  .w-260 { width: var(--size-260); } /* 260px */
+  .w-280 { width: var(--size-280); } /* 280px */
+  .w-300 { width: var(--size-300); } /* 300px */
+  .w-320 { width: var(--size-320); } /* 320px */
+  .w-360 { width: var(--size-360); } /* 360px */
+  .w-380 { width: var(--size-380); } /* 380px */
+  .w-420 { width: var(--size-420); } /* 420px */
+  .w-480 { width: var(--size-480); } /* 480px */
+  .w-640 { width: var(--size-640); } /* 640px */
+  .w-720 { width: var(--size-720); } /* 720px */
+  .w-1024 { width: var(--size-1024); } /* 1024px */
+
+  /* -------------------- HEIGHT -------------------- */
+  .h-2 { height: var(--size-2); } /* 2px */
+  .h-4 { height: var(--size-4); } /* 4px */
+  .h-6 { height: var(--size-6); } /* 6px */
+  .h-8 { height: var(--size-8); } /* 8px */
+  .h-10 { height: var(--size-10); } /* 10px */
+  .h-12 { height: var(--size-12); } /* 12px */
+  .h-14 { height: var(--size-14); } /* 14px */
+  .h-16 { height: var(--size-16); } /* 16px */
+  .h-18 { height: var(--size-18); } /* 18px */
+  .h-20 { height: var(--size-20); } /* 20px */
+  .h-22 { height: var(--size-22); } /* 22px */
+  .h-24 { height: var(--size-24); } /* 24px */
+  .h-28 { height: var(--size-28); } /* 28px */
+  .h-30 { height: var(--size-30); } /* 30px */
+  .h-32 { height: var(--size-32); } /* 32px */
+  .h-36 { height: var(--size-36); } /* 36px */
+  .h-40 { height: var(--size-40); } /* 40px */
+  .h-44 { height: var(--size-44); } /* 44px */
+  .h-48 { height: var(--size-48); } /* 48px */
+  .h-56 { height: var(--size-56); } /* 56px */
+  .h-64 { height: var(--size-64); } /* 64px */
+  .h-72 { height: var(--size-72); } /* 72px */
+  .h-80 { height: var(--size-80); } /* 80px */
+  .h-96 { height: var(--size-96); } /* 96px */
+  .h-112 { height: var(--size-112); } /* 112px */
+  .h-128 { height: var(--size-128); } /* 128px */
+  .h-140 { height: var(--size-140); } /* 140px */
+  .h-160 { height: var(--size-160); } /* 160px */
+  .h-180 { height: var(--size-180); } /* 180px */
+  .h-200 { height: var(--size-200); } /* 200px */
+  .h-240 { height: var(--size-240); } /* 240px */
+  .h-260 { height: var(--size-260); } /* 260px */
+  .h-280 { height: var(--size-280); } /* 280px */
+  .h-320 { height: var(--size-320); } /* 320px */
+  .h-360 { height: var(--size-360); } /* 360px */
+  .h-380 { height: var(--size-380); } /* 380px */
+  .h-420 { height: var(--size-420); } /* 420px */
+  .h-480 { height: var(--size-480); } /* 480px */
+  .h-640 { height: var(--size-640); } /* 640px */
+  .h-720 { height: var(--size-720); } /* 720px */
+  .h-1024 { height: var(--size-1024); } /* 1024px */
+
+
+
+  /* -------------------- PADDING -------------------- */
+  /* All sides padding */
+  .p-0 { padding: var(--space-0); } /* 0px */
+  .p-1 { padding: var(--space-1); } /* 4px */
+  .p-2 { padding: var(--space-2); } /* 8px */
+  .p-3 { padding: var(--space-3); } /* 12px */
+  .p-4 { padding: var(--space-4); } /* 16px */
+  .p-5 { padding: var(--space-5); } /* 20px */
+  .p-6 { padding: var(--space-6); } /* 24px */
+  .p-7 { padding: var(--space-7); } /* 32px */
+  .p-8 { padding: var(--space-8); } /* 40px */
+  .p-9 { padding: var(--space-9); } /* 48px */
+  .p-10 { padding: var(--space-10); } /* 64px */
+
+  /* Horizontal padding */
+  .px-0 { padding-left: var(--space-0); padding-right: var(--space-0); } /* 0px */
+  .px-1 { padding-left: var(--space-1); padding-right: var(--space-1); } /* 4px */
+  .px-2 { padding-left: var(--space-2); padding-right: var(--space-2); } /* 8px */
+  .px-3 { padding-left: var(--space-3); padding-right: var(--space-3); } /* 12px */
+  .px-4 { padding-left: var(--space-4); padding-right: var(--space-4); } /* 16px */
+  .px-5 { padding-left: var(--space-5); padding-right: var(--space-5); } /* 20px */
+  .px-6 { padding-left: var(--space-6); padding-right: var(--space-6); } /* 24px */
+  .px-7 { padding-left: var(--space-7); padding-right: var(--space-7); } /* 32px */
+  .px-8 { padding-left: var(--space-8); padding-right: var(--space-8); } /* 40px */
+  .px-9 { padding-left: var(--space-9); padding-right: var(--space-9); } /* 48px */
+  .px-10 { padding-left: var(--space-10); padding-right: var(--space-10); } /* 64px */
+
+  /* Vertical padding */
+  .py-0 { padding-top: var(--space-0); padding-bottom: var(--space-0); } /* 0px */
+  .py-1 { padding-top: var(--space-1); padding-bottom: var(--space-1); } /* 4px */
+  .py-2 { padding-top: var(--space-2); padding-bottom: var(--space-2); } /* 8px */
+  .py-3 { padding-top: var(--space-3); padding-bottom: var(--space-3); } /* 12px */
+  .py-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); } /* 16px */
+  .py-5 { padding-top: var(--space-5); padding-bottom: var(--space-5); } /* 20px */
+  .py-6 { padding-top: var(--space-6); padding-bottom: var(--space-6); } /* 24px */
+  .py-7 { padding-top: var(--space-7); padding-bottom: var(--space-7); } /* 32px */
+  .py-8 { padding-top: var(--space-8); padding-bottom: var(--space-8); } /* 40px */
+  .py-9 { padding-top: var(--space-9); padding-bottom: var(--space-9); } /* 48px */
+  .py-10 { padding-top: var(--space-10); padding-bottom: var(--space-10); } /* 64px */
+
+  /* Top padding */
+  .pt-0 { padding-top: var(--space-0); } /* 0px */
+  .pt-1 { padding-top: var(--space-1); } /* 4px */
+  .pt-2 { padding-top: var(--space-2); } /* 8px */
+  .pt-3 { padding-top: var(--space-3); } /* 12px */
+  .pt-4 { padding-top: var(--space-4); } /* 16px */
+  .pt-5 { padding-top: var(--space-5); } /* 20px */
+  .pt-6 { padding-top: var(--space-6); } /* 24px */
+  .pt-7 { padding-top: var(--space-7); } /* 32px */
+  .pt-8 { padding-top: var(--space-8); } /* 40px */
+  .pt-9 { padding-top: var(--space-9); } /* 48px */
+  .pt-10 { padding-top: var(--space-10); } /* 64px */
+
+  /* Bottom padding */
+  .pb-0 { padding-bottom: var(--space-0); } /* 0px */
+  .pb-1 { padding-bottom: var(--space-1); } /* 4px */
+  .pb-2 { padding-bottom: var(--space-2); } /* 8px */
+  .pb-3 { padding-bottom: var(--space-3); } /* 12px */
+  .pb-4 { padding-bottom: var(--space-4); } /* 16px */
+  .pb-5 { padding-bottom: var(--space-5); } /* 20px */
+  .pb-6 { padding-bottom: var(--space-6); } /* 24px */
+  .pb-7 { padding-bottom: var(--space-7); } /* 32px */
+  .pb-8 { padding-bottom: var(--space-8); } /* 40px */
+  .pb-9 { padding-bottom: var(--space-9); } /* 48px */
+  .pb-10 { padding-bottom: var(--space-10); } /* 64px */
+
+  /* Left padding */
+  .pl-0 { padding-left: var(--space-0); } /* 0px */
+  .pl-1 { padding-left: var(--space-1); } /* 4px */
+  .pl-2 { padding-left: var(--space-2); } /* 8px */
+  .pl-3 { padding-left: var(--space-3); } /* 12px */
+  .pl-4 { padding-left: var(--space-4); } /* 16px */
+  .pl-5 { padding-left: var(--space-5); } /* 20px */
+  .pl-6 { padding-left: var(--space-6); } /* 24px */
+  .pl-7 { padding-left: var(--space-7); } /* 32px */
+  .pl-8 { padding-left: var(--space-8); } /* 40px */
+  .pl-9 { padding-left: var(--space-9); } /* 48px */
+  .pl-10 { padding-left: var(--space-10); } /* 64px */
+
+  /* Right padding */
+  .pr-0 { padding-right: var(--space-0); } /* 0px */
+  .pr-1 { padding-right: var(--space-1); } /* 4px */
+  .pr-2 { padding-right: var(--space-2); } /* 8px */
+  .pr-3 { padding-right: var(--space-3); } /* 12px */
+  .pr-4 { padding-right: var(--space-4); } /* 16px */
+  .pr-5 { padding-right: var(--space-5); } /* 20px */
+  .pr-6 { padding-right: var(--space-6); } /* 24px */
+  .pr-7 { padding-right: var(--space-7); } /* 32px */
+  .pr-8 { padding-right: var(--space-8); } /* 40px */
+  .pr-9 { padding-right: var(--space-9); } /* 48px */
+  .pr-10 { padding-right: var(--space-10); } /* 64px */
+
+  /* -------------------- MARGIN -------------------- */
+  /* All sides margin */
+  .m-0 { margin: var(--space-0); } /* 0px */
+  .m-1 { margin: var(--space-1); } /* 4px */
+  .m-2 { margin: var(--space-2); } /* 8px */
+  .m-3 { margin: var(--space-3); } /* 12px */
+  .m-4 { margin: var(--space-4); } /* 16px */
+  .m-5 { margin: var(--space-5); } /* 20px */
+  .m-6 { margin: var(--space-6); } /* 24px */
+  .m-7 { margin: var(--space-7); } /* 32px */
+  .m-8 { margin: var(--space-8); } /* 40px */
+  .m-9 { margin: var(--space-9); } /* 48px */
+  .m-10 { margin: var(--space-10); } /* 64px */
+
+  /* Horizontal margin */
+  .mx-0 { margin-left: var(--space-0); margin-right: var(--space-0); } /* 0px */
+  .mx-1 { margin-left: var(--space-1); margin-right: var(--space-1); } /* 4px */
+  .mx-2 { margin-left: var(--space-2); margin-right: var(--space-2); } /* 8px */
+  .mx-3 { margin-left: var(--space-3); margin-right: var(--space-3); } /* 12px */
+  .mx-4 { margin-left: var(--space-4); margin-right: var(--space-4); } /* 16px */
+  .mx-5 { margin-left: var(--space-5); margin-right: var(--space-5); } /* 20px */
+  .mx-6 { margin-left: var(--space-6); margin-right: var(--space-6); } /* 24px */
+  .mx-7 { margin-left: var(--space-7); margin-right: var(--space-7); } /* 32px */
+  .mx-8 { margin-left: var(--space-8); margin-right: var(--space-8); } /* 40px */
+  .mx-9 { margin-left: var(--space-9); margin-right: var(--space-9); } /* 48px */
+  .mx-10 { margin-left: var(--space-10); margin-right: var(--space-10); } /* 64px */
+
+  /* Vertical margin */
+  .my-0 { margin-top: var(--space-0); margin-bottom: var(--space-0); } /* 0px */
+  .my-1 { margin-top: var(--space-1); margin-bottom: var(--space-1); } /* 4px */
+  .my-2 { margin-top: var(--space-2); margin-bottom: var(--space-2); } /* 8px */
+  .my-3 { margin-top: var(--space-3); margin-bottom: var(--space-3); } /* 12px */
+  .my-4 { margin-top: var(--space-4); margin-bottom: var(--space-4); } /* 16px */
+  .my-5 { margin-top: var(--space-5); margin-bottom: var(--space-5); } /* 20px */
+  .my-6 { margin-top: var(--space-6); margin-bottom: var(--space-6); } /* 24px */
+  .my-7 { margin-top: var(--space-7); margin-bottom: var(--space-7); } /* 32px */
+  .my-8 { margin-top: var(--space-8); margin-bottom: var(--space-8); } /* 40px */
+  .my-9 { margin-top: var(--space-9); margin-bottom: var(--space-9); } /* 48px */
+  .my-10 { margin-top: var(--space-10); margin-bottom: var(--space-10); } /* 64px */
+
+  /* Top margin */
+  .mt-0 { margin-top: var(--space-0); } /* 0px */
+  .mt-1 { margin-top: var(--space-1); } /* 4px */
+  .mt-2 { margin-top: var(--space-2); } /* 8px */
+  .mt-3 { margin-top: var(--space-3); } /* 12px */
+  .mt-4 { margin-top: var(--space-4); } /* 16px */
+  .mt-5 { margin-top: var(--space-5); } /* 20px */
+  .mt-6 { margin-top: var(--space-6); } /* 24px */
+  .mt-7 { margin-top: var(--space-7); } /* 32px */
+  .mt-8 { margin-top: var(--space-8); } /* 40px */
+  .mt-9 { margin-top: var(--space-9); } /* 48px */
+  .mt-10 { margin-top: var(--space-10); } /* 64px */
+
+  /* Bottom margin */
+  .mb-0 { margin-bottom: var(--space-0); } /* 0px */
+  .mb-1 { margin-bottom: var(--space-1); } /* 4px */
+  .mb-2 { margin-bottom: var(--space-2); } /* 8px */
+  .mb-3 { margin-bottom: var(--space-3); } /* 12px */
+  .mb-4 { margin-bottom: var(--space-4); } /* 16px */
+  .mb-5 { margin-bottom: var(--space-5); } /* 20px */
+  .mb-6 { margin-bottom: var(--space-6); } /* 24px */
+  .mb-7 { margin-bottom: var(--space-7); } /* 32px */
+  .mb-8 { margin-bottom: var(--space-8); } /* 40px */
+  .mb-9 { margin-bottom: var(--space-9); } /* 48px */
+  .mb-10 { margin-bottom: var(--space-10); } /* 64px */
+
+  /* Left margin */
+  .ml-0 { margin-left: var(--space-0); } /* 0px */
+  .ml-1 { margin-left: var(--space-1); } /* 4px */
+  .ml-2 { margin-left: var(--space-2); } /* 8px */
+  .ml-3 { margin-left: var(--space-3); } /* 12px */
+  .ml-4 { margin-left: var(--space-4); } /* 16px */
+  .ml-5 { margin-left: var(--space-5); } /* 20px */
+  .ml-6 { margin-left: var(--space-6); } /* 24px */
+  .ml-7 { margin-left: var(--space-7); } /* 32px */
+  .ml-8 { margin-left: var(--space-8); } /* 40px */
+  .ml-9 { margin-left: var(--space-9); } /* 48px */
+  .ml-10 { margin-left: var(--space-10); } /* 64px */
+
+  /* Right margin */
+  .mr-0 { margin-right: var(--space-0); } /* 0px */
+  .mr-1 { margin-right: var(--space-1); } /* 4px */
+  .mr-2 { margin-right: var(--space-2); } /* 8px */
+  .mr-3 { margin-right: var(--space-3); } /* 12px */
+  .mr-4 { margin-right: var(--space-4); } /* 16px */
+  .mr-5 { margin-right: var(--space-5); } /* 20px */
+  .mr-6 { margin-right: var(--space-6); } /* 24px */
+  .mr-7 { margin-right: var(--space-7); } /* 32px */
+  .mr-8 { margin-right: var(--space-8); } /* 40px */
+  .mr-9 { margin-right: var(--space-9); } /* 48px */
+  .mr-10 { margin-right: var(--space-10); } /* 64px */
+
+  /* -------------------- FONT SIZE -------------------- */
+  .text-xs { font-size: var(--text-xs); } /* 11px */
+  .text-sm { font-size: var(--text-sm); } /* 12px */
+  .text-base { font-size: var(--text-base); } /* 14px */
+  .text-lg { font-size: var(--text-lg); } /* 16px */
+  .text-xl { font-size: var(--text-xl); } /* 18px */
+  .txt-20{ font-size: var(--text-20); } /* 20px */
+  .text-2xl { font-size: var(--text-2xl); } /* 22px */
+  .text-3xl { font-size: var(--text-3xl); } /* 28px */
+  .text-4xl { font-size: var(--text-4xl); } /* 40px */
+
+  /* -------------------- FONT WEIGHT -------------------- */
+  .font-regular { font-weight: var(--font-regular); } /* 400 */
+  .font-medium { font-weight: var(--font-medium); } /* 500 */
+  .font-semibold { font-weight: var(--font-semibold); } /* 600 */
+  .font-bold { font-weight: var(--font-bold); } /* 700 */
+
+  /* -------------------- BOX SHADOW -------------------- */
+  .shadow-sm {
+    box-shadow:
+      var(--X-sm-Layer-1) var(--Y-sm-Layer-1) var(--Blur-sm-Layer-1) var(--Spread-sm-Layer-1) var(--Color-sm-Layer-1),
+      var(--X-sm-Layer-2) var(--Y-sm-Layer-2) var(--Blur-sm-Layer-2) var(--Spread-sm-Layer-2) var(--Color-sm-Layer-2);
+  }
+
+  .shadow-xs {
+    box-shadow:
+      var(--X-xs-Layer-1) var(--Y-xs-Layer-1) var(--Blur-xs-Layer-1) var(--Spread-xs-Layer-1) var(--Color-xs-Layer-1),
+      var(--X-xs-Layer-2) var(--Y-xs-Layer-2) var(--Blur-xs-Layer-2) var(--Spread-xs-Layer-2) var(--Color-xs-Layer-2);
+  }
+
+  /* -------------------- BORDER RADIUS -------------------- */
+  .radius-none { border-radius: var(--radius-none); } /* 0px */
+  .radius-xs { border-radius: var(--radius-xs); } /* 2px */
+  .radius-sm { border-radius: var(--radius-sm); } /* 4px */
+  .radius-md { border-radius: var(--radius-md); } /* 8px */
+  .radius-lg { border-radius: var(--radius-lg); } /* 12px */
+  .radius-xl { border-radius: var(--radius-xl); } /* 16px */
+  .radius-2xl { border-radius: var(--radius-2xl); } /* 24px */
+  .radius-full { border-radius: var(--radius-full); } /* 1000px */
+
+  /* -------------------- PRIMARY COLORS -------------------- */
+  .text-primary-p000 { color: var(--color-primary-p000); } /* #D4FBF9 */
+  .text-primary-p100 { color: var(--color-primary-p100); } /* #AEEFEB */
+  .text-primary-p200 { color: var(--color-primary-p200); } /* #6BD9D3 */
+  .text-primary-p300 { color: var(--color-primary-p300); } /* #2CBFBA */
+  .text-primary-p400 { color: var(--color-primary-p400); } /* #009F90 */
+  .text-primary-p500 { color: var(--color-primary-p500); } /* #007A77 */
+  .text-primary-p600 { color: var(--color-primary-p600); } /* #006260 */
+  .text-primary-p700 { color: var(--color-primary-p700); } /* #004B49 */
+  .text-primary-p800 { color: var(--color-primary-p800); } /* #003233 */
+
+  .bg-primary-p000 { background-color: var(--color-primary-p000); } /* #D4FBF9 */
+  .bg-primary-p100 { background-color: var(--color-primary-p100); } /* #AEEFEB */
+  .bg-primary-p200 { background-color: var(--color-primary-p200); } /* #6BD9D3 */
+  .bg-primary-p300 { background-color: var(--color-primary-p300); } /* #2CBFBA */
+  .bg-primary-p400 { background-color: var(--color-primary-p400); } /* #009F90 */
+  .bg-primary-p500 { background-color: var(--color-primary-p500); } /* #007A77 */
+  .bg-primary-p600 { background-color: var(--color-primary-p600); } /* #006260 */
+  .bg-primary-p700 { background-color: var(--color-primary-p700); } /* #004B49 */
+  .bg-primary-p800 { background-color: var(--color-primary-p800); } /* #003233 */
+
+  .border-primary-p000 { border: 1px solid var(--color-primary-p000); } /* #D4FBF9 */
+  .border-primary-p100 { border: 1px solid var(--color-primary-p100); } /* #AEEFEB */
+  .border-primary-p200 { border: 1px solid var(--color-primary-p200); } /* #6BD9D3 */
+  .border-primary-p300 { border: 1px solid var(--color-primary-p300); } /* #2CBFBA */
+  .border-primary-p400 { border: 1px solid var(--color-primary-p400); } /* #009F90 */
+  .border-primary-p500 { border: 1px solid var(--color-primary-p500); } /* #007A77 */
+  .border-primary-p600 { border: 1px solid var(--color-primary-p600); } /* #006260 */
+  .border-primary-p700 { border: 1px solid var(--color-primary-p700); } /* #004B49 */
+  .border-primary-p800 { border: 1px solid var(--color-primary-p800); } /* #003233 */
+
+  .bg-surface-hover { background-color: var(--color-surface-hover); } /* #B8EEEB */
+
+  /* -------------------- NEUTRAL COLORS -------------------- */
+  .text-neutral-n100 { color: var(--color-neutral-n100); } /* #FFFFFF */
+  .text-neutral-n200 { color: var(--color-neutral-n200); } /* #F6F8F8 */
+  .text-neutral-n300 { color: var(--color-neutral-n300); } /* #E4EAEA */
+  .text-neutral-n400 { color: var(--color-neutral-n400); } /* #A9B3B1 */
+  .text-neutral-n500 { color: var(--color-neutral-n500); } /* #6A7675 */
+  .text-neutral-n600 { color: var(--color-neutral-n600); } /* #3C4D4D */
+  .text-neutral-n700 { color: var(--color-neutral-n700); } /* #1E2A2A */
+  .text-neutral-n800 { color: var(--color-neutral-n800); } /* #001413 */
+
+  .bg-neutral-n100 { background-color: var(--color-neutral-n100); } /* #FFFFFF */
+  .bg-neutral-n200 { background-color: var(--color-neutral-n200); } /* #F6F8F8 */
+  .bg-neutral-n300 { background-color: var(--color-neutral-n300); } /* #E4EAEA */
+  .bg-neutral-n400 { background-color: var(--color-neutral-n400); } /* #A9B3B1 */
+  .bg-neutral-n500 { background-color: var(--color-neutral-n500); } /* #6A7675 */
+  .bg-neutral-n600 { background-color: var(--color-neutral-n600); } /* #3C4D4D */
+  .bg-neutral-n700 { background-color: var(--color-neutral-n700); } /* #1E2A2A */
+  .bg-neutral-n800 { background-color: var(--color-neutral-n800); } /* #001413 */
+
+  .border-neutral-n100 { border: 1px solid var(--color-neutral-n100); } /* #FFFFFF */
+  .border-neutral-n200 { border: 1px solid var(--color-neutral-n200); } /* #F6F8F8 */
+  .border-neutral-n300 { border: 1px solid var(--color-neutral-n300); } /* #E4EAEA */
+  .border-neutral-n400 { border: 1px solid var(--color-neutral-n400); } /* #A9B3B1 */
+  .border-neutral-n500 { border: 1px solid var(--color-neutral-n500); } /* #6A7675 */
+  .border-neutral-n600 { border: 1px solid var(--color-neutral-n600); } /* #3C4D4D */
+  .border-neutral-n700 { border: 1px solid var(--color-neutral-n700); } /* #1E2A2A */
+  .border-neutral-n800 { border: 1px solid var(--color-neutral-n800); } /* #001413 */
+
+  /* -------------------- SECONDARY SUCCESS COLORS -------------------- */
+  .text-success-s100 { color: var(--color-secondary-success-s100); } /* #D7FDD7 */
+  .text-success-s200 { color: var(--color-secondary-success-s200); } /* #A8F5A8 */
+  .text-success-s300 { color: var(--color-secondary-success-s300); } /* #6FE86F */
+  .text-success-s400 { color: var(--color-secondary-success-s400); } /* #27C727 */
+  .text-success-s500 { color: var(--color-secondary-success-s500); } /* #009A3F */
+
+  .bg-success-s100 { background-color: var(--color-secondary-success-s100); } /* #D7FDD7 */
+  .bg-success-s200 { background-color: var(--color-secondary-success-s200); } /* #A8F5A8 */
+  .bg-success-s300 { background-color: var(--color-secondary-success-s300); } /* #6FE86F */
+  .bg-success-s400 { background-color: var(--color-secondary-success-s400); } /* #27C727 */
+  .bg-success-s500 { background-color: var(--color-secondary-success-s500); } /* #009A3F */
+
+  .border-success-s100 { border: 1px solid var(--color-secondary-success-s100); } /* #D7FDD7 */
+  .border-success-s200 { border: 1px solid var(--color-secondary-success-s200); } /* #A8F5A8 */
+  .border-success-s300 { border: 1px solid var(--color-secondary-success-s300); } /* #6FE86F */
+  .border-success-s400 { border: 1px solid var(--color-secondary-success-s400); } /* #27C727 */
+  .border-success-s500 { border: 1px solid var(--color-secondary-success-s500); } /* #009A3F */
+
+  /* -------------------- SECONDARY WARNING COLORS -------------------- */
+  .text-warning-w100 { color: var(--color-secondary-warning-w100); } /* #FFECD1 */
+  .text-warning-w200 { color: var(--color-secondary-warning-w200); } /* #FFD8A6 */
+  .text-warning-w300 { color: var(--color-secondary-warning-w300); } /* #FFB35E */
+  .text-warning-w400 { color: var(--color-secondary-warning-w400); } /* #FF9731 */
+  .text-warning-w500 { color: var(--color-secondary-warning-w500); } /* #B35F0B */
+
+  .bg-warning-w100 { background-color: var(--color-secondary-warning-w100); } /* #FFECD1 */
+  .bg-warning-w200 { background-color: var(--color-secondary-warning-w200); } /* #FFD8A6 */
+  .bg-warning-w300 { background-color: var(--color-secondary-warning-w300); } /* #FFB35E */
+  .bg-warning-w400 { background-color: var(--color-secondary-warning-w400); } /* #FF9731 */
+  .bg-warning-w500 { background-color: var(--color-secondary-warning-w500); } /* #B35F0B */
+
+  .border-warning-w100 { border: 1px solid var(--color-secondary-warning-w100); } /* #FFECD1 */
+  .border-warning-w200 { border: 1px solid var(--color-secondary-warning-w200); } /* #FFD8A6 */
+  .border-warning-w300 { border: 1px solid var(--color-secondary-warning-w300); } /* #FFB35E */
+  .border-warning-w400 { border: 1px solid var(--color-secondary-warning-w400); } /* #FF9731 */
+  .border-warning-w500 { border: 1px solid var(--color-secondary-warning-w500); } /* #B35F0B */
+
+  /* -------------------- SECONDARY ERROR COLORS -------------------- */
+  .text-error-e100 { color: var(--color-secondary-error-e100); } /* #FFEBEB */
+  .text-error-e200 { color: var(--color-secondary-error-e200); } /* #FFC8C7 */
+  .text-error-e300 { color: var(--color-secondary-error-e300); } /* #F28581 */
+  .text-error-e400 { color: var(--color-secondary-error-e400); } /* #E94E4E */
+  .text-error-e500 { color: var(--color-secondary-error-e500); } /* #B12D2D */
+
+  .bg-error-e100 { background-color: var(--color-secondary-error-e100); } /* #FFEBEB */
+  .bg-error-e200 { background-color: var(--color-secondary-error-e200); } /* #FFC8C7 */
+  .bg-error-e300 { background-color: var(--color-secondary-error-e300); } /* #F28581 */
+  .bg-error-e400 { background-color: var(--color-secondary-error-e400); } /* #E94E4E */
+  .bg-error-e500 { background-color: var(--color-secondary-error-e500); } /* #B12D2D */
+
+  .border-error-e100 { border: 1px solid var(--color-secondary-error-e100); } /* #FFEBEB */
+  .border-error-e200 { border: 1px solid var(--color-secondary-error-e200); } /* #FFC8C7 */
+  .border-error-e300 { border: 1px solid var(--color-secondary-error-e300); } /* #F28581 */
+  .border-error-e400 { border: 1px solid var(--color-secondary-error-e400); } /* #E94E4E */
+  .border-error-e500 { border: 1px solid var(--color-secondary-error-e500); } /* #B12D2D */
+
+  /* -------------------- SECONDARY INFO COLORS -------------------- */
+  .text-info-i100 { color: var(--color-secondary-info-i100); } /* #E5F4FF */
+  .text-info-i200 { color: var(--color-secondary-info-i200); } /* #B8E2FF */
+  .text-info-i300 { color: var(--color-secondary-info-i300); } /* #79CAFF */
+  .text-info-i400 { color: var(--color-secondary-info-i400); } /* #3DA8FF */
+  .text-info-i500 { color: var(--color-secondary-info-i500); } /* #0068CC */
+
+  .bg-info-i100 { background-color: var(--color-secondary-info-i100); } /* #E5F4FF */
+  .bg-info-i200 { background-color: var(--color-secondary-info-i200); } /* #B8E2FF */
+  .bg-info-i300 { background-color: var(--color-secondary-info-i300); } /* #79CAFF */
+  .bg-info-i400 { background-color: var(--color-secondary-info-i400); } /* #3DA8FF */
+  .bg-info-i500 { background-color: var(--color-secondary-info-i500); } /* #0068CC */
+
+  .border-info-i100 { border: 1px solid var(--color-secondary-info-i100); } /* #E5F4FF */
+  .border-info-i200 { border: 1px solid var(--color-secondary-info-i200); } /* #B8E2FF */
+  .border-info-i300 { border: 1px solid var(--color-secondary-info-i300); } /* #79CAFF */
+  .border-info-i400 { border: 1px solid var(--color-secondary-info-i400); } /* #3DA8FF */
+  .border-info-i500 { border: 1px solid var(--color-secondary-info-i500); } /* #0068CC */
+
+  /* -------------------- SECONDARY FORECAST_AI COLORS -------------------- */
+  .text-forecast-ai-f100 { color: var(--color-secondary-forecast-ai-f100); } /* #F3EEFF */
+  .text-forecast-ai-f200 { color: var(--color-secondary-forecast-ai-f200); } /* #E0D6F8 */
+  .text-forecast-ai-f300 { color: var(--color-secondary-forecast-ai-f300); } /* #C3A8F0 */
+  .text-forecast-ai-f400 { color: var(--color-secondary-forecast-ai-f400); } /* #A379E8 */
+  .text-forecast-ai-f500 { color: var(--color-secondary-forecast-ai-f500); } /* #7640C6 */
+
+  .bg-forecast-ai-f100 { background-color: var(--color-secondary-forecast-ai-f100); } /* #F3EEFF */
+  .bg-forecast-ai-f200 { background-color: var(--color-secondary-forecast-ai-f200); } /* #E0D6F8 */
+  .bg-forecast-ai-f300 { background-color: var(--color-secondary-forecast-ai-f300); } /* #C3A8F0 */
+  .bg-forecast-ai-f400 { background-color: var(--color-secondary-forecast-ai-f400); } /* #A379E8 */
+  .bg-forecast-ai-f500 { background-color: var(--color-secondary-forecast-ai-f500); } /* #7640C6 */
+
+  .border-forecast-ai-f100 { border: 1px solid var(--color-secondary-forecast-ai-f100); } /* #F3EEFF */
+  .border-forecast-ai-f200 { border: 1px solid var(--color-secondary-forecast-ai-f200); } /* #E0D6F8 */
+  .border-forecast-ai-f300 { border: 1px solid var(--color-secondary-forecast-ai-f300); } /* #C3A8F0 */
+  .border-forecast-ai-f400 { border: 1px solid var(--color-secondary-forecast-ai-f400); } /* #A379E8 */
+  .border-forecast-ai-f500 { border: 1px solid var(--color-secondary-forecast-ai-f500); } /* #7640C6 */
+
+  /* -------------------- GRAPH AQUA-MINT COLORS -------------------- */
+  .text-graph-aqua100 { color: var(--color-graph-aqua-mint-aqua100); } /* #E6FBFA */
+  .text-graph-aqua200 { color: var(--color-graph-aqua-mint-aqua200); } /* #A9EFEC */
+  .text-graph-aqua300 { color: var(--color-graph-aqua-mint-aqua300); } /* #4FE2DC */
+  .text-graph-aqua400 { color: var(--color-graph-aqua-mint-aqua400); } /* #12B8B3 */
+  .text-graph-aqua500 { color: var(--color-graph-aqua-mint-aqua500); } /* #018C88 */
+
+  .bg-graph-aqua100 { background-color: var(--color-graph-aqua-mint-aqua100); } /* #E6FBFA */
+  .bg-graph-aqua200 { background-color: var(--color-graph-aqua-mint-aqua200); } /* #A9EFEC */
+  .bg-graph-aqua300 { background-color: var(--color-graph-aqua-mint-aqua300); } /* #4FE2DC */
+  .bg-graph-aqua400 { background-color: var(--color-graph-aqua-mint-aqua400); } /* #12B8B3 */
+  .bg-graph-aqua500 { background-color: var(--color-graph-aqua-mint-aqua500); } /* #018C88 */
+
+  .border-graph-aqua100 { border: 1px solid var(--color-graph-aqua-mint-aqua100); } /* #E6FBFA */
+  .border-graph-aqua200 { border: 1px solid var(--color-graph-aqua-mint-aqua200); } /* #A9EFEC */
+  .border-graph-aqua300 { border: 1px solid var(--color-graph-aqua-mint-aqua300); } /* #4FE2DC */
+  .border-graph-aqua400 { border: 1px solid var(--color-graph-aqua-mint-aqua400); } /* #12B8B3 */
+  .border-graph-aqua500 { border: 1px solid var(--color-graph-aqua-mint-aqua500); } /* #018C88 */
+
+  /* -------------------- GRAPH GREEN-SEAFOAM COLORS -------------------- */
+  .text-graph-green100 { color: var(--color-graph-green-seafoam-green100); } /* #CFF7E6 */
+  .text-graph-green200 { color: var(--color-graph-green-seafoam-green200); } /* #B6F2D8 */
+  .text-graph-green300 { color: var(--color-graph-green-seafoam-green300); } /* #62E1A7 */
+  .text-graph-green400 { color: var(--color-graph-green-seafoam-green400); } /* #22B579 */
+  .text-graph-green500 { color: var(--color-graph-green-seafoam-green500); } /* #00784F */
+
+  .bg-graph-green100 { background-color: var(--color-graph-green-seafoam-green100); } /* #CFF7E6 */
+  .bg-graph-green200 { background-color: var(--color-graph-green-seafoam-green200); } /* #B6F2D8 */
+  .bg-graph-green300 { background-color: var(--color-graph-green-seafoam-green300); } /* #62E1A7 */
+  .bg-graph-green400 { background-color: var(--color-graph-green-seafoam-green400); } /* #22B579 */
+  .bg-graph-green500 { background-color: var(--color-graph-green-seafoam-green500); } /* #00784F */
+
+  .border-graph-green100 { border: 1px solid var(--color-graph-green-seafoam-green100); } /* #CFF7E6 */
+  .border-graph-green200 { border: 1px solid var(--color-graph-green-seafoam-green200); } /* #B6F2D8 */
+  .border-graph-green300 { border: 1px solid var(--color-graph-green-seafoam-green300); } /* #62E1A7 */
+  .border-graph-green400 { border: 1px solid var(--color-graph-green-seafoam-green400); } /* #22B579 */
+  .border-graph-green500 { border: 1px solid var(--color-graph-green-seafoam-green500); } /* #00784F */
+
+  /* -------------------- GRAPH PEACH-GLOW COLORS -------------------- */
+  .text-graph-peach100 { color: var(--color-graph-peach-glow-peach100); } /* #FFF4E5 */
+  .text-graph-peach200 { color: var(--color-graph-peach-glow-peach200); } /* #FFD9A8 */
+  .text-graph-peach300 { color: var(--color-graph-peach-glow-peach300); } /* #FFB35E */
+  .text-graph-peach400 { color: var(--color-graph-peach-glow-peach400); } /* #FF9731 */
+  .text-graph-peach500 { color: var(--color-graph-peach-glow-peach500); } /* #C96B0C */
+
+  .bg-graph-peach100 { background-color: var(--color-graph-peach-glow-peach100); } /* #FFF4E5 */
+  .bg-graph-peach200 { background-color: var(--color-graph-peach-glow-peach200); } /* #FFD9A8 */
+  .bg-graph-peach300 { background-color: var(--color-graph-peach-glow-peach300); } /* #FFB35E */
+  .bg-graph-peach400 { background-color: var(--color-graph-peach-glow-peach400); } /* #FF9731 */
+  .bg-graph-peach500 { background-color: var(--color-graph-peach-glow-peach500); } /* #C96B0C */
+
+  .border-graph-peach100 { border: 1px solid var(--color-graph-peach-glow-peach100); } /* #FFF4E5 */
+  .border-graph-peach200 { border: 1px solid var(--color-graph-peach-glow-peach200); } /* #FFD9A8 */
+  .border-graph-peach300 { border: 1px solid var(--color-graph-peach-glow-peach300); } /* #FFB35E */
+  .border-graph-peach400 { border: 1px solid var(--color-graph-peach-glow-peach400); } /* #FF9731 */
+  .border-graph-peach500 { border: 1px solid var(--color-graph-peach-glow-peach500); } /* #C96B0C */
+
+  /* -------------------- GRAPH RED-CORAL COLORS -------------------- */
+  .text-graph-red100 { color: var(--color-graph-red-coral-red100); } /* #FFF0EF */
+  .text-graph-red200 { color: var(--color-graph-red-coral-red200); } /* #FBCBC9 */
+  .text-graph-red300 { color: var(--color-graph-red-coral-red300); } /* #F28581 */
+  .text-graph-red400 { color: var(--color-graph-red-coral-red400); } /* #E94E4E */
+  .text-graph-red500 { color: var(--color-graph-red-coral-red500); } /* #B12D2D */
+
+  .bg-graph-red100 { background-color: var(--color-graph-red-coral-red100); } /* #FFF0EF */
+  .bg-graph-red200 { background-color: var(--color-graph-red-coral-red200); } /* #FBCBC9 */
+  .bg-graph-red300 { background-color: var(--color-graph-red-coral-red300); } /* #F28581 */
+  .bg-graph-red400 { background-color: var(--color-graph-red-coral-red400); } /* #E94E4E */
+  .bg-graph-red500 { background-color: var(--color-graph-red-coral-red500); } /* #B12D2D */
+
+  .border-graph-red100 { border: 1px solid var(--color-graph-red-coral-red100); } /* #FFF0EF */
+  .border-graph-red200 { border: 1px solid var(--color-graph-red-coral-red200); } /* #FBCBC9 */
+  .border-graph-red300 { border: 1px solid var(--color-graph-red-coral-red300); } /* #F28581 */
+  .border-graph-red400 { border: 1px solid var(--color-graph-red-coral-red400); } /* #E94E4E */
+  .border-graph-red500 { border: 1px solid var(--color-graph-red-coral-red500); } /* #B12D2D */
+
+  /* -------------------- GRAPH BLUE-SKY COLORS -------------------- */
+  .text-graph-blue100 { color: var(--color-graph-blue-sky-blue100); } /* #EBFBFF */
+  .text-graph-blue200 { color: var(--color-graph-blue-sky-blue200); } /* #C4F0FF */
+  .text-graph-blue300 { color: var(--color-graph-blue-sky-blue300); } /* #82DCFF */
+  .text-graph-blue400 { color: var(--color-graph-blue-sky-blue400); } /* #38BDF8 */
+  .text-graph-blue500 { color: var(--color-graph-blue-sky-blue500); } /* #0B88B2 */
+
+  .bg-graph-blue100 { background-color: var(--color-graph-blue-sky-blue100); } /* #EBFBFF */
+  .bg-graph-blue200 { background-color: var(--color-graph-blue-sky-blue200); } /* #C4F0FF */
+  .bg-graph-blue300 { background-color: var(--color-graph-blue-sky-blue300); } /* #82DCFF */
+  .bg-graph-blue400 { background-color: var(--color-graph-blue-sky-blue400); } /* #38BDF8 */
+  .bg-graph-blue500 { background-color: var(--color-graph-blue-sky-blue500); } /* #0B88B2 */
+
+  .border-graph-blue100 { border: 1px solid var(--color-graph-blue-sky-blue100); } /* #EBFBFF */
+  .border-graph-blue200 { border: 1px solid var(--color-graph-blue-sky-blue200); } /* #C4F0FF */
+  .border-graph-blue300 { border: 1px solid var(--color-graph-blue-sky-blue300); } /* #82DCFF */
+  .border-graph-blue400 { border: 1px solid var(--color-graph-blue-sky-blue400); } /* #38BDF8 */
+  .border-graph-blue500 { border: 1px solid var(--color-graph-blue-sky-blue500); } /* #0B88B2 */
+
+  /* -------------------- GRAPH VIOLET-SPARK COLORS -------------------- */
+  .text-graph-violet100 { color: var(--color-graph-violet-spark-violet100); } /* #F6F2FF */
+  .text-graph-violet200 { color: var(--color-graph-violet-spark-violet200); } /* #E0D6F8 */
+  .text-graph-violet300 { color: var(--color-graph-violet-spark-violet300); } /* #C3A8F0 */
+  .text-graph-violet400 { color: var(--color-graph-violet-spark-violet400); } /* #A379E8 */
+  .text-graph-violet500 { color: var(--color-graph-violet-spark-violet500); } /* #7640C6 */
+
+  .bg-graph-violet100 { background-color: var(--color-graph-violet-spark-violet100); } /* #F6F2FF */
+  .bg-graph-violet200 { background-color: var(--color-graph-violet-spark-violet200); } /* #E0D6F8 */
+  .bg-graph-violet300 { background-color: var(--color-graph-violet-spark-violet300); } /* #C3A8F0 */
+  .bg-graph-violet400 { background-color: var(--color-graph-violet-spark-violet400); } /* #A379E8 */
+  .bg-graph-violet500 { background-color: var(--color-graph-violet-spark-violet500); } /* #7640C6 */
+
+  .border-graph-violet100 { border: 1px solid var(--color-graph-violet-spark-violet100); } /* #F6F2FF */
+  .border-graph-violet200 { border: 1px solid var(--color-graph-violet-spark-violet200); } /* #E0D6F8 */
+  .border-graph-violet300 { border: 1px solid var(--color-graph-violet-spark-violet300); } /* #C3A8F0 */
+  .border-graph-violet400 { border: 1px solid var(--color-graph-violet-spark-violet400); } /* #A379E8 */
+  .border-graph-violet500 { border: 1px solid var(--color-graph-violet-spark-violet500); } /* #7640C6 */
+
+  /* -------------------- GRAPH YELLOW-CREAM COLORS -------------------- */
+  .text-graph-yellow100 { color: var(--color-graph-yellow-cream-yellow100); } /* #FFFBE9 */
+  .text-graph-yellow200 { color: var(--color-graph-yellow-cream-yellow200); } /* #FFF5BA */
+  .text-graph-yellow300 { color: var(--color-graph-yellow-cream-yellow300); } /* #FFE27A */
+  .text-graph-yellow400 { color: var(--color-graph-yellow-cream-yellow400); } /* #FFD347 */
+  .text-graph-yellow500 { color: var(--color-graph-yellow-cream-yellow500); } /* #D9A600 */
+
+  .bg-graph-yellow100 { background-color: var(--color-graph-yellow-cream-yellow100); } /* #FFFBE9 */
+  .bg-graph-yellow200 { background-color: var(--color-graph-yellow-cream-yellow200); } /* #FFF5BA */
+  .bg-graph-yellow300 { background-color: var(--color-graph-yellow-cream-yellow300); } /* #FFE27A */
+  .bg-graph-yellow400 { background-color: var(--color-graph-yellow-cream-yellow400); } /* #FFD347 */
+  .bg-graph-yellow500 { background-color: var(--color-graph-yellow-cream-yellow500); } /* #D9A600 */
+
+  .border-graph-yellow100 { border: 1px solid var(--color-graph-yellow-cream-yellow100); } /* #FFFBE9 */
+  .border-graph-yellow200 { border: 1px solid var(--color-graph-yellow-cream-yellow200); } /* #FFF5BA */
+  .border-graph-yellow300 { border: 1px solid var(--color-graph-yellow-cream-yellow300); } /* #FFE27A */
+  .border-graph-yellow400 { border: 1px solid var(--color-graph-yellow-cream-yellow400); } /* #FFD347 */
+  .border-graph-yellow500 { border: 1px solid var(--color-graph-yellow-cream-yellow500); } /* #D9A600 */
+
+  /* -------------------- GRAPH GREY-CLOUD COLORS -------------------- */
+  .text-graph-grey100 { color: var(--color-graph-grey-cloud-grey100); } /* #E2E3E3 */
+  .text-graph-grey200 { color: var(--color-graph-grey-cloud-grey200); } /* #B2B7B7 */
+  .text-graph-grey300 { color: var(--color-graph-grey-cloud-grey300); } /* #505353 */
+  .text-graph-grey400 { color: var(--color-graph-grey-cloud-grey400); } /* #282929 */
+  .text-graph-grey500 { color: var(--color-graph-grey-cloud-grey500); } /* #001413 */
+
+  .bg-graph-grey100 { background-color: var(--color-graph-grey-cloud-grey100); } /* #E2E3E3 */
+  .bg-graph-grey200 { background-color: var(--color-graph-grey-cloud-grey200); } /* #B2B7B7 */
+  .bg-graph-grey300 { background-color: var(--color-graph-grey-cloud-grey300); } /* #505353 */
+  .bg-graph-grey400 { background-color: var(--color-graph-grey-cloud-grey400); } /* #282929 */
+  .bg-graph-grey500 { background-color: var(--color-graph-grey-cloud-grey500); } /* #001413 */
+
+  .border-graph-grey100 { border: 1px solid var(--color-graph-grey-cloud-grey100); } /* #E2E3E3 */
+  .border-graph-grey200 { border: 1px solid var(--color-graph-grey-cloud-grey200); } /* #B2B7B7 */
+  .border-graph-grey300 { border: 1px solid var(--color-graph-grey-cloud-grey300); } /* #505353 */
+  .border-graph-grey400 { border: 1px solid var(--color-graph-grey-cloud-grey400); } /* #282929 */
+  .border-graph-grey500 { border: 1px solid var(--color-graph-grey-cloud-grey500); } /* #001413 */
+
+  /* -------------------- GAP -------------------- */
+  .gap-0 { gap: var(--space-0); } /* 0px */
+  .gap-1 { gap: var(--space-1); } /* 4px */
+  .gap-2 { gap: var(--space-2); } /* 8px */
+  .gap-3 { gap: var(--space-3); } /* 12px */
+  .gap-4 { gap: var(--space-4); } /* 16px */
+  .gap-5 { gap: var(--space-5); } /* 20px */
+  .gap-6 { gap: var(--space-6); } /* 24px */
+  .gap-7 { gap: var(--space-7); } /* 32px */
+  .gap-8 { gap: var(--space-8); } /* 40px */
+  .gap-9 { gap: var(--space-9); } /* 48px */
+  .gap-10 { gap: var(--space-10); } /* 64px */
+
+  /* Active class */
+  .active {
+    background-color: var(--color-surface-highlight); /* #E6F9F8 */
+  }
+}
